@@ -1,25 +1,8 @@
-"""
-Erdos Problem #552: R(C_4, S_n) = R(C_4, K_{1,n})
-Remember:
-  R(C_4, S_n) > N  <==>  exists C_4-free graph G on N vertices with min_deg(G) >= N - n.
-Equivalently, for a given N, define:
-  d_max(N) = max { delta(G) : G is C_4-free on N vertices }.
-Then for any n:
-  R(C_4, S_n) = min { N : d_max(N) < N - n }  (or wait: if d_max(N) >= N - n then R > N;
-  since d_max(N) grows like sqrt(N), N - d_max(N) is roughly increasing, so
-  R(C_4, S_n) > N iff d_max(N) >= N - n, i.e., N - d_max(N) <= n!).
-WAIT A SECOND! Look how clean that inversion is:
-  Given ANY C_4-free graph G on N vertices with min degree delta(G) = d:
-  It IMMEDIATELY proves R(C_4, S_n) >= N + 1 for ALL n >= N - d!!
-  In particular, at n = N - d, it proves R(C_4, S_{N-d}) >= N + 1 = n + d + 1!
+"""Explore four-cycle-free polarity graphs and selected induced subgraphs.
 
-This script:
-1. Constructs exact Erdos-Renyi polarity graphs ER(q) for prime powers q (prime q first, plus q=4,8,9).
-2. Verifies C_4-freeness and exact vertex/degree counts.
-3. Computes the exact (N, delta) frontier achievable by:
-   (a) Full ER(q) and single-vertex / line deletions from ER(q),
-   (b) Greedy highest-min-degree induced subgraphs of ER(q) (iteratively deleting min-degree vertices / lines),
-   (c) Standard upper bound (Parsons: R(C_4, S_n) <= n + floor(sqrt(n-1)) + 2, and exact Reiman bound!).
+A graph on N vertices with minimum degree d gives R(C4, S_n) >= N+1
+for n >= N-d. Compare the best bounds found with Parsons. Greedy
+deletions need not attain the largest possible minimum degree.
 """
 import math
 
@@ -190,10 +173,6 @@ def best_er_deletions(q):
 
 def parsons_upper_bound(n):
     # Parsons (1975): R(C4, S_n) <= n + floor(sqrt(n - 1)) + 2
-    # Wait: Reiman/exact parity check: can a C4-free graph on N=n+d have delta>=d?
-    # Necessary condition: N * d * (d - 1) <= N * (N - 1) => d*(d-1) <= n + d - 1 => (d-1)^2 <= n
-    # Also if d is odd and N is odd, sum of degrees is odd -> at least one vertex has deg >= d+1!
-    # Checking exact Parsons:
     return n + math.isqrt(n - 1) + 2
 
 def main():

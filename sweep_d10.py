@@ -1,10 +1,8 @@
-"""
-Targeted r-partite cyclic lift SAT sweep for d = 10 on N in [100, 112] (n = 90..102),
-around the famous non-prime-power square 10^2 = 100 (where no projective plane of order 10 exists,
-and ER(11) hybrid deletion only reaches N=113, d=10!).
+"""Search for degree-10 cyclic lifts at selected orders from 100 to 112.
 
-Any SAT hit on N in [100, 110] with d = 10 immediately proves:
-  R(C_4, S_n) = n + 11  (EXACT, matching Parsons UB!) for ALL N - 10 <= n <= 100!
+A verified witness gives R(C4, S_n) >= N+1 for every n >= N-10.
+For 100 <= N <= 110 this matches Parsons at n = N-10.
+The verified N=108 graph gives equality at 98 leaves only.
 """
 import time
 from search_multipartite_sat import solve_rpartite_cyclic_sat
@@ -12,13 +10,13 @@ from search_multipartite_sat import solve_rpartite_cyclic_sat
 def main():
     jobs = [
         # Start from looser N=112, 110, 108, 105, 104, 100
-        (4, 28, 10),  # N=112, d=10 -> n=102, R(C4, S_102) >= 113!
-        (5, 22, 10),  # N=110, d=10 -> n=100, R(C4, S_100) = 111 (EXACT!)
-        (4, 27, 10),  # N=108, d=10 -> n=98,  R(C4, S_98..100) = n + 11 (EXACT!)
+        (4, 28, 10),  # N=112, d=10 -> n=102
+        (5, 22, 10),  # N=110, d=10 -> n=100
+        (4, 27, 10),  # N=108, d=10 -> n=98
         (6, 18, 10),  # N=108, d=10 -> n=98
-        (5, 21, 10),  # N=105, d=10 -> n=95,  R(C4, S_95..100) = n + 11 (EXACT!)
-        (4, 26, 10),  # N=104, d=10 -> n=94,  R(C4, S_94..100) = n + 11 (EXACT!)
-        (4, 25, 10),  # N=100, d=10 -> n=90,  R(C4, S_90..100) = n + 11 (EXACT!)
+        (5, 21, 10),  # N=105, d=10 -> n=95
+        (4, 26, 10),  # N=104, d=10 -> n=94
+        (4, 25, 10),  # N=100, d=10 -> n=90
         (5, 20, 10),  # N=100, d=10 -> n=90
     ]
     for r, m, d in jobs:

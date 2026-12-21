@@ -1,38 +1,47 @@
-# Erdős Problem #552 — $R(C_4, S_n)$ (\$100)
+# Erdős problem #552 — four-cycle versus star
 
-## Problem Statement
-Determine or bound the Ramsey number $R(C_4, S_n) = R(C_4, K_{1,n})$, and in particular (**Part (ii), \$100**):
-> For every $c > 0$, do there exist infinitely many $n$ such that
-> $$R(C_4, S_n) \le n + \sqrt{n} - c \;?$$
+**Verified result** $R(C_4,K_{1,98})=109$. Here $n$ counts the leaves of the star $S_n=K_{1,n}$. The [Lean proof](Erdos552.lean) establishes both bounds. An [independent checker](audit_ramsey.py) checks the stored graph against the construction and tests every pair of vertices. The [literature review](AUDIT.md) found no earlier determination of this value. Priority remains unconfirmed.
 
-Equivalently, $R(C_4, S_n) > n + d$ iff there exists a $C_4$-free graph $G$ on $N = n + d$ vertices with minimum degree $\delta(G) \ge d$.
+See the [research report](RESEARCH.md) for the construction and the [audit](AUDIT.md) for proof details, references and limitations.
 
-## Angle 2 Findings: Exact Polarity Deletions, Sidon Graphs & Sporadic Extremal Graphs
+## Reproduce the result
 
-1. **Three Unified Exact Polarity-Graph Deletion Theorems (`verify_all_q_deletions.py`):**
-   Starting from the Erdős–Rényi orthogonal polarity graph $ER(q)$ of $PG(2, q)$ ($q^2 + q + 1$ vertices, $\delta = q$):
-   - **Even prime power $q = 2^m$:** Deleting the $q + 1$ collinear absolute points + the nucleus yields a $q$-regular $C_4$-free graph on $q^2 - 1$ vertices, locking in:
-     $$R(C_4, S_n) = n + q + 1 \qquad \forall\, q^2 - q - 1 \le n \le q^2.$$
-   - **Odd prime power $q \equiv 3 \pmod 4$:** On any exterior line $L$ (pole $P$ interior), $-1$ is a non-square so $E(L)$ has zero edges to $I(L)$. Deleting $\{P\} \cup I(L)$ ($\frac{q+3}{2}$ vertices) yields a $C_4$-free graph on $q^2 + \frac{q-1}{2}$ vertices with $\delta = q$, locking in:
-     $$R(C_4, S_n) = n + q + 1 \qquad \forall\, q^2 - \frac{q+1}{2} \le n \le q^2.$$
-   - **Odd prime power $q \equiv 1 \pmod 4$:** On any secant line $L$ (pole $P$ exterior, containing 2 absolute points $a_1, a_2$), $-1$ is a square so $E(L)$ has zero edges to $I(L)$. Deleting $\{P, a_1, a_2\} \cup I(L)$ ($\frac{q+5}{2}$ vertices) yields a $C_4$-free graph on $q^2 + \frac{q-3}{2}$ vertices with $\delta = q$, locking in:
-     $$R(C_4, S_n) = n + q + 1 \qquad \forall\, q^2 - \frac{q+3}{2} \le n \le q^2.$$
+Run from this directory with Lean 4.37.1 and Python 3.10 or later.
 
-2. **Hybrid $k$-Line Deletions (`test_hybrid_deletions.py`):**
-   Deleting $D_0$ plus $k$ additional polar lines (with their poles) from $ER(q)$ achieves $\delta = q - k$ while removing $\approx (k+1)q$ (even $q$) or $(k + 1/2)q$ (odd $q$) vertices—hitting gap $\le 1$ from Parsons's upper bound across almost all $n \le 175$ (e.g., $q = 7, k = 1$ gives $N = 43, \delta = 6 \implies R(C_4, S_{37}) \ge 44$, matching Boza's exact $44$).
+~~~powershell
+lean Erdos552.lean
+python audit_ramsey.py
+~~~
 
-3. **Non-Polarity Extremal Graphs (Hoffman–Singleton & Modular Sidon Sum Graphs):**
-   - For $d = 7$, $ER(7)$ minus 5 vertices reaches $N = 52$ ($R(C_4, S_{45}) = 53$), and local rewiring could not reduce $N = 52$ to $51$—**yet the Hoffman–Singleton graph** ($N = 50$, $7$-regular, girth 5) beats $ER(7)$ by 2 vertices and locks in **$R(C_4, S_{43}) = 51$ and $R(C_4, S_{44}) = 52$**!
-   - Modular Sidon sum graphs $G(N, S)$ ($u \sim v \iff u + v \in S \pmod N$) are $C_4$-free iff $S \subseteq \mathbb{Z}_N$ is a modular Sidon set (`search_c4_free.py`).
+The Python checker uses only the standard library. The main 108-vertex certificate is sufficient for the central result. The checker also tests any other matching adjacency files present locally.
 
-## Angle 1 Synthesis: The Theoretical Wall of #552
+## What the graphs establish
 
-- **Improved General Lower Bound:** Replacing the 1989 prime-gap bound ($11/20$) in Burr–Erdős–Faudree–Rousseau–Schelp with Baker–Harman–Pintz ($0.525$) in our hybrid deletion improves $n + \sqrt{n} - 6 n^{11/40}$ to $n + \sqrt{n} - (1 + o(1)) n^{21/80}$.
-- **Connection to $\mathrm{ex}(N, C_4)$:** Since $N \delta(G) / 2 \le e(G) \le \mathrm{ex}(N, C_4)$, proving $\mathrm{ex}(N, C_4) \le \frac{1}{2} N^{3/2} - c N$ infinitely often would immediately imply #552 Part (ii). Conversely, Hoffman–Singleton ($175$ edges vs. Reiman's $176.78$ at $N = 50$, far from $7^2 + 7 + 1 = 57$) shows why naive projective-plane rigidity fails at small $N$ and why stability proofs for $C_4$-free graphs are so subtle.
+Write $f(n)=R(C_4,S_n)$. An $N$-vertex $C_4$-free graph of minimum degree $d$ has maximum complement degree $N-1-d$. Thus $f(n)\ge N+1$ for every $n\ge N-d$. Increasing the leaf count does **not** increase this lower bound automatically.
 
-## Scripts
-- [er_polarity.py](er_polarity.py) — $ER(q)$ builder and line-deletion baseline
-- [verify_all_q_deletions.py](verify_all_q_deletions.py) — Verification of the 3 exact polarity-deletion families
-- [test_hybrid_deletions.py](test_hybrid_deletions.py) — Hybrid $D_0 + k$-line deletion sweep
-- [search_c4_free.py](search_c4_free.py) — Modular Sidon sum-graph search
-- [search_rewire.py](search_rewire.py) — $C_4$-free edge-rewiring search on $N = 51, 50, 49$
+At $n=N-d$, avoiding the star on $N+1$ vertices would require minimum degree at least $d+1$. If $d(d+1)>N$, the $d(d+1)$ or more two-edge walks from a fixed vertex that avoid returning to it must repeat an endpoint, forcing a four-cycle. This gives the matching upper bound in the rows marked with equality.
+
+| Vertices | Minimum degree | Leaves | Conclusion from these checks | Files checked |
+|---:|---:|---:|:---|---:|
+| 36 | 6 | 30 | $f(30)=37$ | 1 |
+| 40 | 6 | 34 | $f(34)=41$ | 1 |
+| 42 | 6 | 36 | $f(36)\ge43$ | 1 |
+| 48 | 7 | 41 | $f(41)=49$ | 3 |
+| 108 | 10 | 98 | $f(98)=109$ | 1 |
+| 112 | 10 | 102 | $f(102)\ge113$ | 1 |
+
+Only the 98-leaf case is formalized here. These are deductions from the eight local files, with no claim that the bounds are best known or that the files represent distinct isomorphism classes.
+
+## Scope of the experiments
+
+- [Polarity graphs](er_polarity.py), [single deletions and deletion sets](verify_all_q_deletions.py) and [hybrid deletions](test_hybrid_deletions.py) explore selected induced subgraphs. The three deletion patterns remove the absolute points and nucleus for even $q$, or use an exterior or secant line for odd $q$. A successful endpoint calculation alone cannot establish a full interval of exact values or rule out better deletions.
+- The 7-regular Hoffman–Singleton graph on 50 vertices gives $f(43)=51$ by the counting argument above. For 44 leaves it gives $f(44)\ge51$. A lower bound of 52 needs a 51-vertex witness of minimum degree at least 7.
+- [Modular Sidon sets](search_c4_free.py) provide a sufficient condition for a four-cycle-free sum graph. [Rewiring](search_rewire.py) and [cyclic lift searches](sweep_d10.py) look for additional witnesses. An unsuccessful heuristic search does not prove nonexistence.
+
+## General question
+
+[Erdős #552](https://erdosproblems.ai/wiki/problems/ramsey_theory/E0552) asks for $f(n)$ in general and, in particular, whether for every $c>0$ infinitely many $n$ satisfy
+
+$$f(n)\le n+\sqrt n-c.$$
+
+The finite results here leave this question open. The proposed prime-gap refinement with error term $(1+o(1))n^{21/80}$ remains unproved in this project. A possible approach to upper bounds uses $N\delta(G)/2\le e(G)\le \mathrm{ex}(N,C_4)$ for every $C_4$-free graph $G$.

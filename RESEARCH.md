@@ -28,26 +28,33 @@ theorem R_C4_S98_eq_109 :
    - $O_1 \to O_3$: $\{3, 10, 25\}$
    - $O_2 \to O_3$: $\{1, 15, 19\}$
 
-   Exploiting $\mathbb{Z}_{27}$ shift-invariance (`adj108_shiftV`), Lean 4's kernel verifies both $C_4$-freeness (`G108_isC4Free`) and 10-regularity (`G108_deg_eq_10`) in **17 seconds**.
+   Exploiting $\mathbb{Z}_{27}$ shift-invariance (`adj108_shiftV`), Lean 4's kernel verifies both $C_4$-freeness (`G108_isC4Free`) and 10-regularity (`G108_deg_eq_10`).
 
-### Significance & Literature Check
-$n = 98$ lies in the middle of the prime-power gap between $9^2 = 81$ and $11^2 = 121$ (directly below the non-prime-power square $10^2 = 100$, where no projective plane exists):
-- **Parsons (1975):** covers $n = 81, 82$ ($q = 9$) and $n = 121, 122$ ($q = 11$).
-- **Wu–Sun–Zhang–Radziszowski (2015):** covers $n = q^2 - 2$ ($79, 119$).
-- **Zhang–Chen–Cheng (2017, *Finite Fields Appl.* 45, 73–85):** covers odd $q$ down to $n = q(q-1) - 2\lceil q/4 \rceil$, which for $q = 11$ stops at $n = 104$ (and for $q = 9$ covers $n \in \{66, 68, 70\}$).
-- **Boza (2024, `arXiv:2409.12770`):** covers $n \le 37$.
+### Independent check
 
-Thus $n = 98$ sits cleanly inside the uncovered gap $n \in [83, 103]$. Polarity-graph deletion from $ER(11)$ only achieves $\delta = 10$ down to $N = 113$ ($n = 103$), whereas `G108` achieves $\delta = 10$ on $N = 108$ vertices—locking in the exact Parsons upper bound $R(C_4, S_{98}) = 109$!
+Label vertices $(i,t)$ with $0\le i<4$ and $t\in\mathbb Z_{27}$. For each listed shift $s$ from $i$ to $j$, join $(i,t)$ to $(j,t+s)$ for every $t$. Include no other edges.
 
-*(We also constructed a 10-regular $C_4$-free 4-partite $\mathbb{Z}_{28}$-lift on $N = 112$ vertices giving $R(C_4, S_{102}) \ge 113$, as well as 6-regular $C_4$-free lifts on $N = 36, 40, 42$ and a 7-regular lift on $N = 48$.)*
+The [Python checker](audit_ramsey.py) reconstructed this graph and matched the [adjacency file](rpart_N108_d10_r4_m27.txt) exactly. Among all 5,778 unordered pairs, 918 had zero common neighbors and 4,860 had one. No pair had two, so no four-cycle exists. Every vertex has exactly 97 non-neighbors.
+
+### Literature and priority
+
+**The equality is verified. Priority remains unconfirmed.** The upper bound is classical. An earlier four-cycle-free graph on 108 vertices with minimum degree at least 10 would already imply the lower bound, even if its authors never mentioned Ramsey numbers.
+
+- [Zhang, Chen and Cheng on polarity graphs](https://www.sciencedirect.com/science/article/pii/S0012365X1630406X) give families near prime-power squares. Their [other 2017 paper](https://research.polyu.edu.hk/en/publications/some-values-of-ramsey-numbers-for-csub4subversus-stars/) gives 104, 106 and 108 leaves for $q=11$ and 66, 68 and 70 for $q=9$ in the odd family.
+- [Boza, version 2, Theorem 10](https://arxiv.org/pdf/2409.12770) completes the table through 38 leaves and also determines the value for 67 leaves.
+
+The [audit](AUDIT.md) found no prior determination for 98 leaves. The search did not establish the status of every input from 83 to 103 or the optimality of any deletion strategy for $ER(11)$. This single case leaves the general and asymptotic questions open.
+
+The [other checked graphs](README.md#what-the-graphs-establish) include a 112-vertex witness giving $R(C_4,S_{102})\ge113$. The 108-vertex witness gives the same lower bound of 109 for 98, 99 and 100 leaves. Only at 98 does that bound match the classical upper bound.
 
 ## Reproduction & Axiom Audit
 
 ```bash
-lake build Erdos552
+lean Erdos552.lean
+python audit_ramsey.py
 ```
 
-Expected `#print axioms` output:
+The source check produced the following axiom report.
 ```text
 'Erdos552.R_C4_S98_eq_109' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
