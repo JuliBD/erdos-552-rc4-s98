@@ -207,4 +207,8 @@ python check_configurations.py --all
 ```
 The standalone checker `audit_ramsey.py` (standard library only) reconstructs $G_108$ from the six shift sets, verifies exact adjacency equality with `rpart_N108_d10_r4_m27.txt`, and checks every unordered pair without symmetry reduction.
 
+= AI Assistance Disclosure
+
+This work is an AI-assisted mathematical proof and literature investigation developed with *Gemini Neon 4* (SAT formulation, discovery of $G_108$, Lean~4 formalization, structural analysis, and manuscript drafting) and *Astra 6.3* (independent verification, literature and prior-art audit, and cyclic-configuration exclusion). All mathematical claims are mechanically verified by the Lean~4.37.1 kernel (`Erdos552.lean`) and independently cross-checked by the standalone Python scripts (`audit_ramsey.py` and `check_configurations.py`).
+
 #bibliography("references.bib", style: "ieee")
