@@ -43,7 +43,7 @@ The [Python checker](audit_ramsey.py) reconstructed this graph and matched the [
 - [Zhang, Chen and Cheng on polarity graphs](https://www.sciencedirect.com/science/article/pii/S0012365X1630406X) give families near prime-power squares. Their [other 2017 paper](https://research.polyu.edu.hk/en/publications/some-values-of-ramsey-numbers-for-csub4subversus-stars/) gives 104, 106 and 108 leaves for $q=11$ and 66, 68 and 70 for $q=9$ in the odd family.
 - [Boza, version 2, Theorem 10](https://arxiv.org/pdf/2409.12770) completes the table through 38 leaves and also determines the value for 67 leaves.
 
-The [audit](AUDIT.md) found no prior determination for 98 leaves. The search did not establish the status of every input from 83 to 103 or the optimality of any deletion strategy for $ER(11)$. This single case leaves the general and asymptotic questions open.
+The [extended literature search](LITERATURE.md) derives $108\le R(C_4,S_{98})\le109$ from prior work. It also checks the published cyclic configuration on 108 points. Neither that construction nor the other sources examined supplied the missing lower bound of 109. The search did not establish the status of every input from 83 to 103 or the optimality of any deletion strategy for $ER(11)$. This single case leaves the general and asymptotic questions open.
 
 The [other checked graphs](README.md#what-the-graphs-establish) include a 112-vertex witness giving $R(C_4,S_{102})\ge113$. The 108-vertex witness gives the same lower bound of 109 for 98, 99 and 100 leaves. Only at 98 does that bound match the classical upper bound.
 
