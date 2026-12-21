@@ -2,7 +2,7 @@
 
 **Verified result** $R(C_4,K_{1,98})=109$. Here $n$ counts the leaves of the star $S_n=K_{1,n}$. The [Lean proof](Erdos552.lean) establishes both bounds. An [independent checker](audit_ramsey.py) checks the stored graph against the construction and tests every pair of vertices. The [literature review](AUDIT.md) found no earlier determination of this value. Priority remains unconfirmed.
 
-See the [research report](RESEARCH.md) for the construction and the [audit](AUDIT.md) for proof details, references and limitations.
+See the [research report](RESEARCH.md) for the construction, the [audit](AUDIT.md) for proof details, references and limitations, and [open directions](OPEN_DIRECTIONS.md) for the angles explored beyond $n=98$ and pickup roadmap.
 
 ## Reproduce the result
 
